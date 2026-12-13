@@ -1,16 +1,13 @@
 {
 	"name": "website",
 	"private": true,
-	"type": "module",
 	"scripts": {
 		"biome": "biome",
-		"playwright": "playwright",
-		"test:scripts": "node --test \"scripts/**/*.test.ts\""
+		"playwright": "playwright"
 	},
 	"devDependencies": {
 		"@biomejs/biome": "2.6.10",
 		"@playwright/test": "1.66.0",
-		"diff": "9.0.0",
 		"http-server": "14.1.1"
 	}
 }

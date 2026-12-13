@@ -44,7 +44,7 @@ jobs:
           compose-multiplatform: true
 
       - name: Run the kotlin-test tests
-        run: ./gradlew wasmJsTest
+        run: ./gradlew wasmJsTest :readmeTranslationCheck:test
 
   playwright:
     name: Playwright
@@ -76,29 +76,6 @@ jobs:
 
       - name: Run the Playwright tests
         run: npm run playwright -- test --pass-with-no-tests
-
-  script-test:
-    name: Script test
-    runs-on: ubuntu-latest
-    permissions:
-      contents: read
-    steps:
-      - name: Check out the repository
-        uses: actions/checkout@v7
-        with:
-          persist-credentials: false
-
-      - name: Set up Node.js
-        uses: actions/setup-node@v7
-        with:
-          node-version: "26"
-          package-manager-cache: false
-
-      - name: Install dependencies
-        run: npm ci
-
-      - name: Run the script tests
-        run: npm run test:scripts
 
   build:
     name: Build
