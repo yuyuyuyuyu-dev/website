@@ -1,0 +1,38 @@
+name: README translations
+
+on:
+  schedule:
+    - cron: "13 4 * * *"
+  push:
+    branches: [main]
+    paths:
+      - readme-translations.json
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}
+
+permissions: {}
+
+jobs:
+  check:
+    name: Check
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      issues: write
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Set up the JDK and Gradle
+        uses: yuyuyuyuyu-dev/repo-config/.github/actions/setup-jdk-and-gradle@main
+        with:
+          compose-multiplatform: true
+
+      - name: Report the translations whose English README has changed
+        run: ./gradlew :readmeTranslationCheck:run
+        env:
+          GITHUB_TOKEN: ${{ github.token }}

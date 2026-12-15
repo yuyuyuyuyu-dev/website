@@ -28,5 +28,6 @@ dependencyResolutionManagement {
     }
 }
 
+include(":readmeTranslationCheck")
 include(":shared")
 include(":webApp")
