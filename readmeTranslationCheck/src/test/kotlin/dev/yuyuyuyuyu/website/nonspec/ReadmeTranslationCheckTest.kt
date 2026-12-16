@@ -31,10 +31,27 @@ class ReadmeTranslationCheckTest {
         FakeGitHub(
             currentReadmes =
                 mapOf(
-                    "ComposePWA" to FakeReadme(blob = "new-pwa", text = "# ComposePWA\n\nNew line\n"),
+                    "ComposePWA" to
+                        FakeReadme(
+                            blob = "new-pwa",
+                            text =
+                                """
+                                # ComposePWA
+
+                                New line
+                                """.trimIndent(),
+                        ),
                     "html2pdf" to FakeReadme(blob = "same-html2pdf", text = "# html2pdf\n"),
                 ),
-            pastReadmes = mapOf("old-pwa" to "# ComposePWA\n\nOld line\n"),
+            pastReadmes =
+                mapOf(
+                    "old-pwa" to
+                        """
+                        # ComposePWA
+
+                        Old line
+                        """.trimIndent(),
+                ),
             openIssues = emptyList(),
         ).use { fakeGitHub ->
             val site = createSite(translatedFrom = mapOf("ComposePWA" to "old-pwa", "html2pdf" to "same-html2pdf"))
@@ -61,8 +78,28 @@ class ReadmeTranslationCheckTest {
     fun `should update the open issue instead of opening another`() {
         // Arrange
         FakeGitHub(
-            currentReadmes = mapOf("ComposePWA" to FakeReadme(blob = "new-pwa", text = "# ComposePWA\n\nNew line\n")),
-            pastReadmes = mapOf("old-pwa" to "# ComposePWA\n\nOld line\n"),
+            currentReadmes =
+                mapOf(
+                    "ComposePWA" to
+                        FakeReadme(
+                            blob = "new-pwa",
+                            text =
+                                """
+                                # ComposePWA
+
+                                New line
+                                """.trimIndent(),
+                        ),
+                ),
+            pastReadmes =
+                mapOf(
+                    "old-pwa" to
+                        """
+                        # ComposePWA
+
+                        Old line
+                        """.trimIndent(),
+                ),
             openIssues = listOf(FakeIssue(number = 7, title = ISSUE_TITLE)),
         ).use { fakeGitHub ->
             val site = createSite(translatedFrom = mapOf("ComposePWA" to "old-pwa"))
@@ -111,8 +148,27 @@ class ReadmeTranslationCheckTest {
         // Arrange
         FakeGitHub(
             currentReadmes =
-                mapOf("ComposePWA" to FakeReadme(blob = "new-pwa", text = "```shell\n./gradlew build\n```\n")),
-            pastReadmes = mapOf("old-pwa" to "```shell\n./gradlew\n```\n"),
+                mapOf(
+                    "ComposePWA" to
+                        FakeReadme(
+                            blob = "new-pwa",
+                            text =
+                                """
+                                ```shell
+                                ./gradlew build
+                                ```
+                                """.trimIndent(),
+                        ),
+                ),
+            pastReadmes =
+                mapOf(
+                    "old-pwa" to
+                        """
+                        ```shell
+                        ./gradlew
+                        ```
+                        """.trimIndent(),
+                ),
             openIssues = emptyList(),
         ).use { fakeGitHub ->
             val site = createSite(translatedFrom = mapOf("ComposePWA" to "old-pwa"))

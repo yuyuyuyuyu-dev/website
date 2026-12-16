@@ -2,7 +2,7 @@
 aboutlibraries = "15.3.0"
 androidx-lifecycle = "2.11.0"
 composeMultiplatform = "1.13.0"
-detekt = "1.23.8"
+detekt = "2.0.0-alpha.8"
 javaDiffUtils = "4.18"
 kotlin = "2.5.0"
 kotlinxSerialization = "1.13.0"
@@ -32,7 +32,7 @@ markdownRenderer-m3 = { module = "com.mikepenz:multiplatform-markdown-renderer-m
 aboutlibraries = { id = "com.mikepenz.aboutlibraries.plugin", version.ref = "aboutlibraries" }
 composeCompiler = { id = "org.jetbrains.kotlin.plugin.compose", version.ref = "kotlin" }
 composeMultiplatform = { id = "org.jetbrains.compose", version.ref = "composeMultiplatform" }
-detekt = { id = "io.gitlab.arturbosch.detekt", version.ref = "detekt" }
+detekt = { id = "dev.detekt", version.ref = "detekt" }
 kotlinJvm = { id = "org.jetbrains.kotlin.jvm", version.ref = "kotlin" }
 kotlinMultiplatform = { id = "org.jetbrains.kotlin.multiplatform", version.ref = "kotlin" }
 kotlinSerialization = { id = "org.jetbrains.kotlin.plugin.serialization", version.ref = "kotlin" }
