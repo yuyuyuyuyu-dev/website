@@ -10,7 +10,6 @@ plugins {
 
 detekt {
     buildUponDefaultConfig = true
-    config.setFrom(file("../detekt.yml"))
     source.setFrom("src")
 }
 
