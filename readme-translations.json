@@ -1,0 +1,23 @@
+{
+	"input-source-handler": {
+		"translatedFrom": "29b213f3d517eb6b97a22c18d663089f86443365"
+	},
+	"uncompressed-cd-ripper": {
+		"translatedFrom": "4fa9cbafe4ba8c20a312edf88dadb9d86846ac47"
+	},
+	"html2pdf": {
+		"translatedFrom": "5a86819a4a747f0538ae8430498d1c43cf5dd90c"
+	},
+	"CreateTypography": {
+		"translatedFrom": "8079c4e0cf5cba6b4771bff9652cce635f21459d"
+	},
+	"my-composables": {
+		"translatedFrom": "bd0fb82e8e01f41dea1c78ef6e46eff5fd7cfb48"
+	},
+	"ComposePWA": {
+		"translatedFrom": "5f640a28931cb4761ea91fb81bf3253a60c82ee1"
+	},
+	"assert-no-unexpected-changes": {
+		"translatedFrom": "2890514dab90f4ba7cf2c0ff2a073d045319bf57"
+	}
+}

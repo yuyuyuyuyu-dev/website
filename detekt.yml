@@ -8,3 +8,4 @@ style:
       - "**/commonTest/**"
       - "**/webTest/**"
       - "**/wasmJsTest/**"
+      - "**/test/**"

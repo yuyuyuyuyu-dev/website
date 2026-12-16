@@ -44,7 +44,7 @@ jobs:
           compose-multiplatform: true
 
       - name: Run the kotlin-test tests
-        run: ./gradlew wasmJsTest
+        run: ./gradlew wasmJsTest :readmeTranslationCheck:test
 
   playwright:
     name: Playwright
