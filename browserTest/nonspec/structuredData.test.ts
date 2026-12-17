@@ -18,8 +18,8 @@ test("should tell search engines the GitHub and X accounts belong to the site ow
 		"@type": "ProfilePage",
 		mainEntity: {
 			"@type": "Person",
-			name: "小林 勇",
-			alternateName: "Yu Kobayashi",
+			name: "Yu Kobayashi",
+			alternateName: "小林 勇",
 			url: "https://yuyuyuyuyu.dev/",
 			sameAs: [
 				"https://github.com/yuyuyuyuyu-dev",
