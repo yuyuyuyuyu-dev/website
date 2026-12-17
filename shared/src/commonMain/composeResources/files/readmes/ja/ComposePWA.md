@@ -12,7 +12,6 @@ Compose Multiplatform製のWebアプリを、プログレッシブウェブア�
 - [できること](#できること)
 - [使い方](#使い方)
 - [依存関係と謝辞](#依存関係と謝辞)
-- [コントリビュート](#コントリビュート)
 - [ライセンス](#ライセンス)
 
 ## なぜ作ったのか
@@ -21,7 +20,7 @@ Compose Multiplatform製のWebアプリを、プログレッシブウェブア�
 
 ## できること
 
-`wasmJsBrowserDistribution` タスクか `jsBrowserDistribution` タスクを実行すると、WebアプリをPWAにするのに必要なことを、このプラグインがすべて行います。ビルドの前には、必要なのに足りないリソースファイルと設定ファイルを自動で作り、`index.html` に必要なタグを追加します。ビルドの後には、サービスワーカーを作ります。リソースファイルは `manifest.json`、`registerServiceWorker.js`、`icons/*` で、`index.html` と同じ場所に作られます。設定ファイルは `workbox-config-for-wasm.js` か `workbox-config-for-js.js` で、プロジェクトのディレクトリ直下に作られます。設定ファイルは、そのまま `workbox-cli generateSW` コマンドに渡されます。サービスワーカーはビルドのたびに作り直す必要があるため、ビルドの出力先ディレクトリに直接生成されます。
+`wasmJsBrowserDistribution`、`jsBrowserDistribution`、`composeCompatibilityBrowserDistribution` のいずれかのタスクを実行すると、WebアプリをPWAにするのに必要なことを、このプラグインがすべて行います。ビルドの前には、PWAに必要なのにプロジェクトに足りないもの（Webアプリマニフェスト、アイコン、サービスワーカーを登録するスクリプト、Workboxの設定ファイル）を追加します。また、マニフェストとそのスクリプトを読み込むタグを `index.html` に追加します。ビルドの後には、ビルドの出力先にサービスワーカーを作ります。
 
 ## 使い方
 
@@ -51,7 +50,7 @@ plugins {
 
 ### 実行方法
 
-プラグインを適用して、いつもどおり `wasmJsBrowserDistribution` タスクか `jsBrowserDistribution` タスクを実行するだけです。
+プラグインを適用して、いつもどおり `wasmJsBrowserDistribution`、`jsBrowserDistribution`、`composeCompatibilityBrowserDistribution` のいずれかのタスクを実行するだけです。
 
 ```bash
 ./gradlew :webApp:wasmJsBrowserDistribution
@@ -63,15 +62,34 @@ plugins {
 ./gradlew :webApp:jsBrowserDistribution
 ```
 
-PWAは `webApp/build/dist/wasmJs/productionExecutable` か `webApp/build/dist/js/productionExecutable` に生成されます。
+または
+
+```bash
+./gradlew :webApp:composeCompatibilityBrowserDistribution
+```
+
+PWAは `webApp/build/dist/wasmJs/productionExecutable`、`webApp/build/dist/js/productionExecutable`、`webApp/build/dist/composeWebCompatibility/productionExecutable` のいずれかに生成されます。
 
 ### カスタマイズ方法
 
-次のファイルを編集すると、PWAをカスタマイズできます:
+プロジェクトに次のファイルがない場合、プラグインが作ります:
 
-- `workbox-config-for-wasm.js` / `workbox-config-for-js.js`
-- `manifest.json`（デフォルトでは `index.html` と同じ場所）
-- `icons/*`（デフォルトでは `index.html` と同じ場所）
+- `manifest.json`、`registerServiceWorker.js`、`icons/*`（デフォルトでは `index.html` と同じ場所）
+- `workbox-config.cjs`（プロジェクトのディレクトリ直下）
+
+PWAをカスタマイズするには、`workbox-config.cjs`、`manifest.json`、`icons/*` を編集してください。
+
+サービスワーカーを `generateSW` ではなく Workbox の `injectManifest` モードでビルドするには、`build.gradle.kts` に次を追加します:
+
+```kotlin
+import dev.yuyuyuyuyu.composepwa.WorkboxMode
+
+composePwa {
+    workboxMode = WorkboxMode.InjectManifest
+}
+```
+
+するとプラグインは、プロジェクトのディレクトリに `serviceWorker.js` と `workbox-inject-manifest-config.cjs` を作ります。サービスワーカーは `serviceWorker.js` から、`self.__WB_MANIFEST` をプリキャッシュするファイルの一覧に置き換えてビルドされます。
 
 ### ヒント
 
@@ -101,23 +119,6 @@ npx ngx-pwa-icons
 - [Jsoup](https://jsoup.org/)（MIT License）- HTMLファイルの書き換えに使っています。
 - [Node Gradle Plugin](https://github.com/node-gradle/gradle-node-plugin)（Apache License 2.0）- `npx` コマンドの呼び出しに使っています。
 - [Workbox](https://developer.chrome.com/docs/workbox) / `workbox-cli`（MIT License）- `npx` 経由で、PWAのサービスワーカーの生成に使っています。
-
-## コントリビュート
-
-- **バグ報告とバグ修正のPRは大歓迎です。**
-- **新しい機能を考えている場合は、まずissueを立ててください。** コードを書く前に話し合いたいと思っています。「PWA化を手間なくする」という目標に合うかを確かめたいのと、このプロジェクトで何を扱うかをまだ考えている途中だからです。
-- **新しい機能にはテストを付けてください。** 後で何かが壊れたとき、本来どう動くべきかを、私の記憶ではなくテストが示せるようにするためです。
-
-プルリクエストを開く前に、自動修正ツールを実行して、CIのチェックが通ることを確認してください:
-
-```bash
-npm ci
-npm run format
-npm run lint
-./gradlew ktlintFormat versionCatalogFormat
-```
-
-CIのチェックが実行する内容は、すべて [.github/workflows/ci.yml](https://github.com/yuyuyuyuyu-dev/ComposePWA/blob/main/.github/workflows/ci.yml) で確認できます。
 
 ## ライセンス
 
