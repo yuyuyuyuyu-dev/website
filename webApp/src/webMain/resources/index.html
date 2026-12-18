@@ -4,22 +4,121 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>yuyuyuyuyu.dev</title>
+    <meta name="description" content="Yu Kobayashi is a developer tools engineer building open source tools with Kotlin, Compose Multiplatform and Android. See what I made and how to reach me.">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="yuyuyuyuyu.dev">
+    <meta property="og:title" content="Yu Kobayashi">
+    <meta property="og:description" content="Yu Kobayashi is a developer tools engineer building open source tools with Kotlin, Compose Multiplatform and Android. See what I made and how to reach me.">
+    <meta property="og:url" content="https://yuyuyuyuyu.dev/">
+    <meta property="og:image" content="https://yuyuyuyuyu.dev/icon.png">
+    <meta property="og:image:type" content="image/png">
+    <meta property="og:image:width" content="512">
+    <meta property="og:image:height" content="512">
+    <meta property="og:image:alt" content="A command prompt sign">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:locale:alternate" content="ja_JP">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:creator" content="@yuyuyuyuyu_dev">
     <link type="image/x-icon" rel="icon" href="favicon.ico">
     <link type="text/css" rel="stylesheet" href="styles.css">
     <script type="application/ld+json">
         {
             "@context": "https://schema.org",
-            "@type": "ProfilePage",
-            "mainEntity": {
-                "@type": "Person",
-                "name": "Yu Kobayashi",
-                "alternateName": "小林 勇",
-                "url": "https://yuyuyuyuyu.dev/",
-                "sameAs": [
-                    "https://github.com/yuyuyuyuyu-dev",
-                    "https://x.com/yuyuyuyuyu_dev"
-                ]
-            }
+            "@graph": [
+                {
+                    "@type": "WebSite",
+                    "name": "yuyuyuyuyu.dev",
+                    "url": "https://yuyuyuyuyu.dev/",
+                    "publisher": { "@id": "https://yuyuyuyuyu.dev/#person" }
+                },
+                {
+                    "@type": "ProfilePage",
+                    "url": "https://yuyuyuyuyu.dev/",
+                    "mainEntity": {
+                        "@type": "Person",
+                        "@id": "https://yuyuyuyuyu.dev/#person",
+                        "name": "Yu Kobayashi",
+                        "alternateName": "小林 勇",
+                        "url": "https://yuyuyuyuyu.dev/",
+                        "image": "https://yuyuyuyuyu.dev/icon.png",
+                        "description": "Yu Kobayashi is a developer tools engineer building open source tools with Kotlin, Compose Multiplatform and Android.",
+                        "knowsAbout": ["Kotlin", "Compose Multiplatform for Web", "Android"],
+                        "sameAs": [
+                            "https://github.com/yuyuyuyuyu-dev",
+                            "https://x.com/yuyuyuyuyu_dev",
+                            "https://www.npmjs.com/~yu-ko-ba",
+                            "https://plugins.gradle.org/u/yu-ko-ba"
+                        ]
+                    }
+                },
+                {
+                    "@type": "SoftwareSourceCode",
+                    "name": "input-source-handler",
+                    "description": "A simple macOS utility to switch input sources with preset keyboard shortcuts.",
+                    "url": "https://yuyuyuyuyu.dev/#/gallery/input-source-handler",
+                    "codeRepository": "https://github.com/yuyuyuyuyu-dev/input-source-handler",
+                    "programmingLanguage": ["Swift"],
+                    "author": { "@id": "https://yuyuyuyuyu.dev/#person" }
+                },
+                {
+                    "@type": "SoftwareSourceCode",
+                    "name": "uncompressed-cd-ripper",
+                    "description": "This app rips CDs without compression.",
+                    "url": "https://yuyuyuyuyu.dev/#/gallery/uncompressed-cd-ripper",
+                    "codeRepository": "https://github.com/yuyuyuyuyu-dev/uncompressed-cd-ripper",
+                    "programmingLanguage": ["TypeScript", "Rust"],
+                    "author": { "@id": "https://yuyuyuyuyu.dev/#person" }
+                },
+                {
+                    "@type": "SoftwareSourceCode",
+                    "name": "html2pdf",
+                    "description": "Converts HTML to PDF using Chromium.",
+                    "url": "https://yuyuyuyuyu.dev/#/gallery/html2pdf",
+                    "codeRepository": "https://github.com/yuyuyuyuyu-dev/html2pdf",
+                    "programmingLanguage": ["TypeScript"],
+                    "sameAs": ["https://www.npmjs.com/package/@yuyuyuyuyu-dev/html2pdf"],
+                    "author": { "@id": "https://yuyuyuyuyu.dev/#person" }
+                },
+                {
+                    "@type": "SoftwareSourceCode",
+                    "name": "CreateTypography",
+                    "description": "A library for Android and Compose Multiplatform, provide functions that create Typography from font name or FontFamily.",
+                    "url": "https://yuyuyuyuyu.dev/#/gallery/CreateTypography",
+                    "codeRepository": "https://github.com/yuyuyuyuyu-dev/CreateTypography",
+                    "programmingLanguage": ["Kotlin"],
+                    "sameAs": ["https://central.sonatype.com/artifact/dev.yuyuyuyuyu/createtypography"],
+                    "author": { "@id": "https://yuyuyuyuyu.dev/#person" }
+                },
+                {
+                    "@type": "SoftwareSourceCode",
+                    "name": "my-composables",
+                    "description": "My composable functions",
+                    "url": "https://yuyuyuyuyu.dev/#/gallery/my-composables",
+                    "codeRepository": "https://github.com/yuyuyuyuyu-dev/my-composables",
+                    "programmingLanguage": ["Kotlin"],
+                    "sameAs": ["https://central.sonatype.com/artifact/dev.yuyuyuyuyu/my-composables"],
+                    "author": { "@id": "https://yuyuyuyuyu.dev/#person" }
+                },
+                {
+                    "@type": "SoftwareSourceCode",
+                    "name": "ComposePWA",
+                    "description": "This Gradle plugin builds your Compose Multiplatform web app as a progressive web app (PWA).",
+                    "url": "https://yuyuyuyuyu.dev/#/gallery/ComposePWA",
+                    "codeRepository": "https://github.com/yuyuyuyuyu-dev/ComposePWA",
+                    "programmingLanguage": ["Kotlin"],
+                    "sameAs": ["https://plugins.gradle.org/plugin/dev.yuyuyuyuyu.composepwa"],
+                    "author": { "@id": "https://yuyuyuyuyu.dev/#person" }
+                },
+                {
+                    "@type": "SoftwareSourceCode",
+                    "name": "assert-no-unexpected-changes",
+                    "description": "This action asserts that your desktop app, CLI tool or anything else makes no unexpected changes.",
+                    "url": "https://yuyuyuyuyu.dev/#/gallery/assert-no-unexpected-changes",
+                    "codeRepository": "https://github.com/yuyuyuyuyu-dev/assert-no-unexpected-changes",
+                    "programmingLanguage": ["Bash"],
+                    "author": { "@id": "https://yuyuyuyuyu.dev/#person" }
+                }
+            ]
         }
     </script>
     <script>
