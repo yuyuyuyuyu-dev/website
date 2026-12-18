@@ -56,7 +56,7 @@ test("should tell search engines who the site owner is and which accounts are th
 				url: "https://yuyuyuyuyu.dev/",
 				image: "https://yuyuyuyuyu.dev/icon.png",
 				description:
-					"Yu Kobayashi builds open source developer tools with Kotlin, Compose Multiplatform and Android.",
+					"Yu Kobayashi is a developer tools engineer building open source tools with Kotlin, Compose Multiplatform and Android.",
 				knowsAbout: ["Kotlin", "Compose Multiplatform for Web", "Android"],
 				sameAs: [
 					"https://github.com/yuyuyuyuyu-dev",
