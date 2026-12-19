@@ -7,7 +7,7 @@
 	},
 	"devDependencies": {
 		"@biomejs/biome": "2.6.11",
-		"@playwright/test": "1.66.0",
+		"@playwright/test": "1.66.1",
 		"http-server": "14.1.1"
 	}
 }
