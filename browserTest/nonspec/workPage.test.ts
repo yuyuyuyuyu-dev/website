@@ -96,6 +96,64 @@ test.describe("in English", () => {
 		}
 	});
 
+	test("should show the badge images in a table of the README", async ({
+		page,
+		externalServers,
+	}) => {
+		// Arrange
+		await externalServers.serveReadme(
+			"ComposePWA",
+			[
+				"# ComposePWA",
+				"",
+				"| Plain | Linked |",
+				"| --- | --- |",
+				"| ![In a cell](https://badges.example/plain.svg) | [![In a linked cell](https://badges.example/linked.svg)](https://example.com/linked) |",
+				"",
+			].join("\n"),
+		);
+		await externalServers.serveImage(
+			"https://badges.example/plain.svg",
+			90,
+			20,
+		);
+		await externalServers.serveImage(
+			"https://badges.example/linked.svg",
+			120,
+			20,
+		);
+
+		// Act
+		await page.goto("/#/gallery/ComposePWA");
+
+		// Assert
+		for (const [description, width, height] of [
+			["In a cell", 90, 20],
+			["In a linked cell", 120, 20],
+		] as const) {
+			const image = page.getByRole("img", { name: description });
+			await expect(image).toBeVisible();
+			expect(await image.boundingBox()).toMatchObject({ width, height });
+		}
+	});
+
+	test("should show the description of a badge image that cannot be loaded as its link", async ({
+		page,
+		externalServers,
+	}) => {
+		// Arrange
+		await externalServers.serveReadme(
+			"ComposePWA",
+			"# ComposePWA\n\n[![Unloadable](https://badges.example/missing.svg)](https://example.com/linked)\n",
+		);
+
+		// Act
+		await page.goto("/#/gallery/ComposePWA");
+
+		// Assert
+		await expect(page.getByRole("link", { name: "Unloadable" })).toBeVisible();
+	});
+
 	test("should read the HTML of the README as a browser does", async ({
 		page,
 		externalServers,

@@ -33,15 +33,24 @@ test.describe("in Japanese", () => {
 		page,
 		externalServers,
 	}) => {
+		// Arrange
+		await externalServers.serveImage(/^https:\/\/ko-fi\.com\/img\//, 223, 30);
+		await externalServers.serveImage(/^https:\/\/img\.shields\.io\//, 172, 28);
+
 		// Act
 		await page.goto("/");
+		await expect(
+			page.getByRole("heading", { name: "支援", exact: true }),
+		).toBeAttached();
+		await page.mouse.wheel(0, 100_000);
 
 		// Assert
-		await expect(page.getByRole("heading", { name: "支援" })).toBeAttached();
-		await expect(page.getByRole("link", { name: "Ko-fi" })).toBeAttached();
 		await expect(
-			page.getByRole("link", { name: "GitHub Sponsors" }),
-		).toBeAttached();
+			page.getByRole("img", { name: "Ko-fiで支援する" }),
+		).toBeVisible();
+		await expect(
+			page.getByRole("img", { name: "GitHub Sponsorsで支援する" }),
+		).toBeVisible();
 		expect(
 			externalServers.requestedUrls.filter((url) =>
 				url.startsWith("https://raw.githubusercontent.com/"),

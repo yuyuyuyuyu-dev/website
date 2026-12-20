@@ -3,7 +3,11 @@ import { test as base, type Route } from "@playwright/test";
 type ExternalServers = {
 	serveReadme: (workName: string, readme: string) => Promise<void>;
 	failReadme: (workName: string) => Promise<void>;
-	serveImage: (url: string, width: number, height: number) => Promise<void>;
+	serveImage: (
+		url: string | RegExp,
+		width: number,
+		height: number,
+	) => Promise<void>;
 	requestedUrls: string[];
 };
 

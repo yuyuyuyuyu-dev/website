@@ -96,6 +96,7 @@ fun ReadmeMarkdown(
                             ReadmeImages(images = images, repository = repository)
                         }
                     },
+                    table = { model -> ReadmeTable(model = model, repository = repository) },
                     custom = { elementType, model ->
                         if (elementType == MarkdownElementTypes.HTML_BLOCK) {
                             val images = imagesInReadmeHtmlBlock(content = model.content, htmlBlock = model.node)
