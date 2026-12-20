@@ -100,7 +100,7 @@ private fun summaryLinks(work: Work): List<SummaryLink> {
             work.category == WorkCategory.App -> {
                 SummaryLink(
                     label = stringResource(Res.string.detail_releases),
-                    url = work.releasesUrl,
+                    url = work.repository.releasesUrl,
                 )
             }
 
@@ -108,7 +108,7 @@ private fun summaryLinks(work: Work): List<SummaryLink> {
                 null
             }
         }
-    return listOfNotNull(primaryLink, SummaryLink(label = "GitHub", url = work.repositoryUrl))
+    return listOfNotNull(primaryLink, SummaryLink(label = "GitHub", url = work.repository.url))
 }
 
 @Composable
@@ -166,7 +166,7 @@ private fun SourceNote(work: Work) {
             Modifier
                 .dashedTopBorder(color = GruvboxLight.border)
                 .padding(top = 16.dp)
-                .opensUrl(url = work.repositoryUrl),
+                .opensUrl(url = work.repository.url),
         fontSize = 13.sp,
         lineHeight = 22.sp,
         color = GruvboxLight.textMuted,

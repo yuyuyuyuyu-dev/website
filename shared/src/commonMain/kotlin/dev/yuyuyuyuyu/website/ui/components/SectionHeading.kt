@@ -24,12 +24,7 @@ fun SectionHeading(
     titleStyle: TextStyle = TextStyle(fontSize = 28.sp, fontWeight = FontWeight.Bold),
 ) {
     Column(modifier = modifier, verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        Text(
-            text = eyebrow,
-            fontFamily = LocalCodeFontFamily.current,
-            fontSize = 14.sp,
-            color = GruvboxLight.textMuted,
-        )
+        SectionEyebrow(text = eyebrow)
         Text(
             text = title,
             modifier = Modifier.semantics { heading() },
@@ -45,4 +40,14 @@ fun SectionHeading(
             )
         }
     }
+}
+
+@Composable
+fun SectionEyebrow(text: String) {
+    Text(
+        text = text,
+        fontFamily = LocalCodeFontFamily.current,
+        fontSize = 14.sp,
+        color = GruvboxLight.textMuted,
+    )
 }

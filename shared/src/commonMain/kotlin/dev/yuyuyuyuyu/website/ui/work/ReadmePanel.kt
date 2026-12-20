@@ -15,8 +15,6 @@ import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.produceState
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -25,37 +23,17 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import dev.yuyuyuyuyu.website.data.Work
 import dev.yuyuyuyuyu.website.ui.components.IconTextLink
+import dev.yuyuyuyuyu.website.ui.readme.RepositoryReadme
 import dev.yuyuyuyuyu.website.ui.theme.GruvboxLight
 import dev.yuyuyuyuyu.website.ui.theme.LocalCodeFontFamily
-import kotlinx.browser.window
-import kotlinx.coroutines.await
-import org.jetbrains.compose.resources.ExperimentalResourceApi
-import org.jetbrains.compose.resources.MissingResourceException
-import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
-import org.w3c.fetch.Response
 import website.shared.generated.resources.Res
-import website.shared.generated.resources.detail_read_on_github
-import website.shared.generated.resources.detail_readme_load_failed
-import website.shared.generated.resources.detail_readme_unavailable
 import website.shared.generated.resources.ic_file
 import website.shared.generated.resources.ic_open_in_new
 import website.shared.generated.resources.read_original
 import website.shared.generated.resources.translation_badge
 import website.shared.generated.resources.translation_note
-
-private sealed interface ReadmeLoading {
-    data object InProgress : ReadmeLoading
-
-    data object NotTranslated : ReadmeLoading
-
-    data object LoadFailed : ReadmeLoading
-
-    data class Loaded(
-        val markdown: String,
-    ) : ReadmeLoading
-}
 
 @Composable
 fun ReadmePanel(
@@ -64,14 +42,6 @@ fun ReadmePanel(
     onScrollToHeading: (headingTop: Float) -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    val readme by produceState<ReadmeLoading>(initialValue = ReadmeLoading.InProgress, work, showsTranslation) {
-        value =
-            if (showsTranslation) {
-                loadBundledTranslation(workName = work.name)
-            } else {
-                fetchReadme(url = work.readmeUrl)
-            }
-    }
     val shape = RoundedCornerShape(size = 10.dp)
     Column(
         modifier =
@@ -86,41 +56,13 @@ fun ReadmePanel(
             TranslationNote(work = work, modifier = Modifier.padding(start = 32.dp, top = 20.dp, end = 32.dp))
         }
         Column(modifier = Modifier.padding(all = 32.dp)) {
-            when (val loading = readme) {
-                ReadmeLoading.InProgress -> {}
-
-                ReadmeLoading.NotTranslated -> {
-                    ReadmeUnavailable(work = work, message = Res.string.detail_readme_unavailable)
-                }
-
-                ReadmeLoading.LoadFailed -> {
-                    ReadmeUnavailable(work = work, message = Res.string.detail_readme_load_failed)
-                }
-
-                is ReadmeLoading.Loaded -> {
-                    ReadmeMarkdown(markdown = loading.markdown, work = work, onScrollToHeading = onScrollToHeading)
-                }
-            }
+            RepositoryReadme(
+                repository = work.repository,
+                showsTranslation = showsTranslation,
+                onScrollToHeading = onScrollToHeading,
+            )
         }
     }
-}
-
-@OptIn(ExperimentalResourceApi::class)
-private suspend fun loadBundledTranslation(workName: String): ReadmeLoading =
-    try {
-        ReadmeLoading.Loaded(markdown = Res.readBytes(path = "files/readmes/ja/$workName.md").decodeToString())
-    } catch (_: MissingResourceException) {
-        ReadmeLoading.NotTranslated
-    }
-
-@OptIn(ExperimentalWasmJsInterop::class)
-private suspend fun fetchReadme(url: String): ReadmeLoading {
-    val markdown =
-        runCatching {
-            val response = window.fetch(input = url).await<Response>()
-            if (response.ok) response.text().await<JsString>().toString() else null
-        }.getOrNull()
-    return markdown?.let { ReadmeLoading.Loaded(markdown = it) } ?: ReadmeLoading.LoadFailed
 }
 
 @Composable
@@ -194,27 +136,7 @@ private fun TranslationNote(
         IconTextLink(
             label = stringResource(Res.string.read_original),
             icon = Res.drawable.ic_open_in_new,
-            onClick = { uriHandler.openUri("${work.repositoryUrl}#readme") },
-        )
-    }
-}
-
-@Composable
-private fun ReadmeUnavailable(
-    work: Work,
-    message: StringResource,
-) {
-    val uriHandler = LocalUriHandler.current
-    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        Text(
-            text = stringResource(message),
-            fontSize = 15.sp,
-            color = GruvboxLight.textSecondary,
-        )
-        IconTextLink(
-            label = stringResource(Res.string.detail_read_on_github),
-            icon = Res.drawable.ic_open_in_new,
-            onClick = { uriHandler.openUri("${work.repositoryUrl}#readme") },
+            onClick = { uriHandler.openUri("${work.repository.url}#readme") },
         )
     }
 }

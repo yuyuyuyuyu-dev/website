@@ -1,4 +1,4 @@
-package dev.yuyuyuyuyu.website.ui.work
+package dev.yuyuyuyuyu.website.ui.readme
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -14,7 +14,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.viewinterop.HtmlElementView
-import dev.yuyuyuyuyu.website.data.Work
+import dev.yuyuyuyuyu.website.data.GitHubRepository
 import dev.yuyuyuyuyu.website.ui.components.opensUrl
 import kotlinx.browser.document
 import kotlinx.coroutines.suspendCancellableCoroutine
@@ -25,22 +25,22 @@ import kotlin.coroutines.resume
 @Composable
 fun ReadmeImages(
     images: List<ReadmeImage>,
-    work: Work,
+    repository: GitHubRepository,
 ) {
     FlowRow(
         horizontalArrangement = Arrangement.spacedBy(6.dp),
         verticalArrangement = Arrangement.spacedBy(6.dp),
     ) {
-        images.forEach { image -> ReadmeImageView(image = image, work = work) }
+        images.forEach { image -> ReadmeImageView(image = image, repository = repository) }
     }
 }
 
 @Composable
 private fun ReadmeImageView(
     image: ReadmeImage,
-    work: Work,
+    repository: GitHubRepository,
 ) {
-    val source = work.resolveReadmeImage(source = image.source)
+    val source = repository.resolveReadmeImage(source = image.source)
     val naturalSize by produceState<IntSize?>(initialValue = null, source) {
         value = loadNaturalSize(source = source)
     }
@@ -48,7 +48,7 @@ private fun ReadmeImageView(
     val displayedWidth = image.width ?: loadedSize.width
     val displayedHeight = image.height ?: (displayedWidth * loadedSize.height / loadedSize.width)
     val linkModifier =
-        image.linkTarget?.let { linkTarget -> Modifier.opensUrl(url = work.resolveReadmeLink(link = linkTarget)) }
+        image.linkTarget?.let { linkTarget -> Modifier.opensUrl(url = repository.resolveReadmeLink(link = linkTarget)) }
             ?: Modifier
     Box(
         modifier =
