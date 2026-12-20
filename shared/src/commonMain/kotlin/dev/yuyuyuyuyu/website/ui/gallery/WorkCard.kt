@@ -119,7 +119,7 @@ private fun WorkCardActions(
         IconTextLink(
             label = "GitHub",
             icon = Res.drawable.ic_open_in_new,
-            onClick = { uriHandler.openUri(work.repositoryUrl) },
+            onClick = { uriHandler.openUri(work.repository.url) },
             isEmphasized = false,
         )
     }

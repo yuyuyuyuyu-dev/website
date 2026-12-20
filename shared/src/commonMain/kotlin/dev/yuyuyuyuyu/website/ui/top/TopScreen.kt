@@ -54,6 +54,10 @@ fun TopScreen(
             ContactSection()
         }
         HorizontalDivider(color = GruvboxLight.border)
-        SupportSection()
+        SupportSection(
+            onScrollToHeading = { headingTop ->
+                coroutineScope.launch { scrollState.animateScrollTo(value = (scrollState.value + headingTop).toInt()) }
+            },
+        )
     }
 }

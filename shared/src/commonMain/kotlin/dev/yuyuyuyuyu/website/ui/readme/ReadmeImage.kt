@@ -1,4 +1,4 @@
-package dev.yuyuyuyuyu.website.ui.work
+package dev.yuyuyuyuyu.website.ui.readme
 
 import com.mikepenz.markdown.utils.resolveImageAlt
 import com.mikepenz.markdown.utils.resolveImageLink

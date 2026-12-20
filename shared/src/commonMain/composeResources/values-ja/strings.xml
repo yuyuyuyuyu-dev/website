@@ -20,9 +20,6 @@
     <string name="contact_title">連絡先</string>
     <string name="contact_email">メール</string>
 
-    <string name="support_title">支援</string>
-    <string name="support_description">作ったものが役に立ったら、支援してもらえるとうれしいです。</string>
-
     <string name="gallery_title">ギャラリー</string>
     <string name="gallery_description">今も提供し、メンテナンスを続けているものです。各ページには、リポジトリのREADMEを日本語に訳して載せています。</string>
     <string name="gallery_works">作ったもの</string>

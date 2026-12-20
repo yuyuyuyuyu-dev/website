@@ -20,9 +20,6 @@
     <string name="contact_title">Contact</string>
     <string name="contact_email">Email</string>
 
-    <string name="support_title">Support</string>
-    <string name="support_description">If something I made helped you, your support would make me happy.</string>
-
     <string name="gallery_title">Gallery</string>
     <string name="gallery_description">Things I have built and still maintain. Each page shows the README of its repository.</string>
     <string name="gallery_works">Works</string>

@@ -1,4 +1,4 @@
-package dev.yuyuyuyuyu.website.ui.work
+package dev.yuyuyuyuyu.website.ui.readme
 
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -27,7 +27,7 @@ import com.mikepenz.markdown.m3.markdownColor
 import com.mikepenz.markdown.m3.markdownTypography
 import com.mikepenz.markdown.model.MarkdownTypography
 import com.mikepenz.markdown.model.rememberMarkdownState
-import dev.yuyuyuyuyu.website.data.Work
+import dev.yuyuyuyuyu.website.data.GitHubRepository
 import dev.yuyuyuyuyu.website.ui.theme.GruvboxLight
 import dev.yuyuyuyuyu.website.ui.theme.LocalCodeFontFamily
 import org.intellij.markdown.MarkdownElementTypes
@@ -38,14 +38,14 @@ import org.intellij.markdown.ast.getTextInNode
 @Composable
 fun ReadmeMarkdown(
     markdown: String,
-    work: Work,
+    repository: GitHubRepository,
     onScrollToHeading: (headingTop: Float) -> Unit,
 ) {
     val readmeState = rememberMarkdownState(content = markdown)
     val headingsByAnchor = remember(markdown) { mutableMapOf<String, LayoutCoordinates>() }
     val uriHandler = LocalUriHandler.current
     val readmeUriHandler =
-        remember(work, uriHandler, onScrollToHeading) {
+        remember(repository, uriHandler, onScrollToHeading) {
             object : UriHandler {
                 override fun openUri(uri: String) {
                     val heading =
@@ -53,7 +53,7 @@ fun ReadmeMarkdown(
                             uri.startsWith("#") && coordinates.isAttached
                         }
                     if (heading == null) {
-                        uriHandler.openUri(work.resolveReadmeLink(link = uri))
+                        uriHandler.openUri(repository.resolveReadmeLink(link = uri))
                     } else {
                         onScrollToHeading(heading.positionInRoot().y)
                     }
@@ -93,13 +93,14 @@ fun ReadmeMarkdown(
                                 style = model.typography.paragraph,
                             )
                         } else {
-                            ReadmeImages(images = images, work = work)
+                            ReadmeImages(images = images, repository = repository)
                         }
                     },
+                    table = { model -> ReadmeTable(model = model, repository = repository) },
                     custom = { elementType, model ->
                         if (elementType == MarkdownElementTypes.HTML_BLOCK) {
                             val images = imagesInReadmeHtmlBlock(content = model.content, htmlBlock = model.node)
-                            ReadmeImages(images = images, work = work)
+                            ReadmeImages(images = images, repository = repository)
                         }
                     },
                 ),
