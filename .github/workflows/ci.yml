@@ -62,20 +62,8 @@ jobs:
         with:
           compose-multiplatform: true
 
-      - name: Build
-        run: ./gradlew :webApp:wasmJsBrowserDistribution
-
-      - name: Set up Node.js
-        uses: actions/setup-node@v7
-        with:
-          node-version: "26"
-          package-manager-cache: false
-
-      - name: Install Playwright
-        run: npm ci
-
       - name: Run the Playwright tests
-        run: npm run playwright -- test --pass-with-no-tests
+        run: ./gradlew :browserTest:test
 
   build:
     name: Build
