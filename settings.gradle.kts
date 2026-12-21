@@ -28,6 +28,7 @@ dependencyResolutionManagement {
     }
 }
 
+include(":browserTest")
 include(":readmeTranslationCheck")
 include(":shared")
 include(":webApp")

@@ -2,12 +2,9 @@
 	"name": "website",
 	"private": true,
 	"scripts": {
-		"biome": "biome",
-		"playwright": "playwright"
+		"biome": "biome"
 	},
 	"devDependencies": {
-		"@biomejs/biome": "2.6.11",
-		"@playwright/test": "1.66.1",
-		"http-server": "14.1.1"
+		"@biomejs/biome": "2.6.11"
 	}
 }
