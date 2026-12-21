@@ -35,7 +35,6 @@
     <string name="about_uncompressed_cd_ripper">CDを無圧縮でリッピングするデスクトップアプリ</string>
     <string name="about_html2pdf">Chromiumを使ってHTMLをPDFに変換するツール</string>
     <string name="about_create_typography">フォント名やFontFamilyからTypographyを作成する関数を提供する、AndroidとCompose Multiplatform用のライブラリ</string>
-    <string name="about_my_composables">自作のComposable関数をまとめたライブラリ</string>
     <string name="about_compose_pwa">Compose Multiplatform製WebアプリをPWA化するGradleプラグイン</string>
     <string name="about_assert_no_unexpected_changes">デスクトップアプリやCLIツールなどが、予期しない変更を加えないことを検証するアクション</string>
 

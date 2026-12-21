@@ -6,7 +6,6 @@ import website.shared.generated.resources.about_compose_pwa
 import website.shared.generated.resources.about_create_typography
 import website.shared.generated.resources.about_html2pdf
 import website.shared.generated.resources.about_input_source_handler
-import website.shared.generated.resources.about_my_composables
 import website.shared.generated.resources.about_uncompressed_cd_ripper
 
 val works =
@@ -49,18 +48,6 @@ val works =
                 DistributionLink(
                     label = "Maven Central",
                     url = "https://central.sonatype.com/artifact/dev.yuyuyuyuyu/createtypography",
-                ),
-        ),
-        Work(
-            name = "my-composables",
-            category = WorkCategory.Library,
-            about = Res.string.about_my_composables,
-            techs = listOf(Tech.Kotlin, Tech.ComposeMultiplatform),
-            platforms = listOf("Android", "iOS", "Desktop", "Web"),
-            distribution =
-                DistributionLink(
-                    label = "Maven Central",
-                    url = "https://central.sonatype.com/artifact/dev.yuyuyuyuyu/my-composables",
                 ),
         ),
         Work(
